@@ -1,0 +1,4 @@
+{
+    "name": "@chat-bot/database",
+    "main": "index.ts"
+}

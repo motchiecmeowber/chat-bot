@@ -1,0 +1,4 @@
+{
+    "name": "@chat-bot/shared-types",
+    "main": "index.ts"
+}
