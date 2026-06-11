@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enum ──────────────────
+enum Role {
+  USER
+  MODEL
+}
+
+// ─── Models ──────────────────
+model User {
+  id        String   @id @default(cuid()) @map("User_ID")
+  email     String   @unique @map("Email")
+  name      String   @map("Name")
+  password  String?  @map("Password")
+  googleId  String?  @unique @map("Google_ID")
+  avatarUrl String?  @map("Avatar_URL")
+  createdAt DateTime @default(now()) @map("Created_at")
+
+  sessions Session[]
+
+  @@map("User")
+}
+
+model Session {
+  id        String   @id @default(cuid()) @map("Session_ID")
+  title     String   @map("Title")
+  createdAt DateTime @default(now()) @map("Created_at")
+
+  userId String @map("Session_UserID")
+  user   User   @relation(fields: [userId], references: [id])
+
+  messages Message[]
+
+  @@map("Session")
+}
+
+model Message {
+  id        String   @id @default(cuid()) @map("Message_ID")
+  role      Role     @default(USER) @map("Role")
+  content   String   @map("Content")
+  createdAt DateTime @default(now()) @map("Created_at")
+
+  sessionId String  @map("Message_SessionID")
+  session   Session @relation(fields: [sessionId], references: [id])
+
+  @@map("Message")
+}
