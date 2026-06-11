@@ -11,6 +11,8 @@ const envSchema = z.object({
 
   JWT_ACCESS_SECRET: z.string().min(10, { message: "JWT_ACCESS_SECRET needs at least 10 character" }),
   JWT_REFRESH_SECRET: z.string().min(10, { message: "JWT_REFRESH_SECRET needs at least 10 character" }),
+
+  GEMINI_API_KEY: z.string().min(1, { message: "GEMINI_API_KEY is required" })
 })
 
 const _env = envSchema.safeParse(process.env)
