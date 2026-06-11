@@ -59,7 +59,7 @@ export class AuthService {
   async login(data: LoginRequestType) {
     const user = await this.findUserByEmail(data.email)
     if (!user) throw new HttpError(400, "Email or password incorrect")
-    
+
     // OAuth
     if (!user.password) throw new HttpError(400, "This account registed via Google.\nHave to login via Google.")
 

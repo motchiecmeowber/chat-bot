@@ -7,6 +7,7 @@ import { prisma } from "./config/prisma.js";
 import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
 
 import { userRouter } from "./routes/auth.route.js";
+import { sessionRouter } from "./routes/session.route.js";
 
 const app: Application = express();
 const server = createServer(app);
@@ -31,6 +32,7 @@ app.get("/health", async (_req, res) => {
 });
 
 app.use("/api", userRouter);
+app.use("/api", sessionRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
