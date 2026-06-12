@@ -2,6 +2,7 @@
     "name": "chat-bot-workspace",
     "private": true,
     "scripts": {
+        "dev": "pnpm -r --parallel run dev",
         "dev:backend": "pnpm --filter backend dev",
         "dev:frontend": "pnpm --filter frontend dev"
     }
