@@ -1,0 +1,50 @@
+name: CI / Kiểm tra Docker Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-backend-docker:
+    name: Build Backend Image
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Khởi tạo Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Tiến hành chạy lệnh Docker Build
+        uses: docker/build-push-action@v5
+        with:
+          context: .                    # Chạy lệnh build ở thư mục gốc
+          file: apps/backend/Dockerfile # Chỉ tới file Dockerfile cần build
+          push: false                   # Chỉ test code lỗi lúc build, không push
+          tags: chatbot-backend:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  build-frontend-docker:
+    name: Build Frontend Image
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Khởi tạo Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Tiến hành chạy lệnh Docker Build
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: apps/frontend/Dockerfile
+          push: false
+          tags: chatbot-frontend:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
